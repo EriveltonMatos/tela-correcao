@@ -1,0 +1,71 @@
+/* ================================
+   Animações de virada de página
+   ================================ */
+
+/* Classe aplicada quando a página está saindo (virando) */
+.page-flip-out {
+    animation: flipOut 2s cubic-bezier(0.88, 0, 0.175, 1) forwards; 
+    /* Executa a animação flipOut com duração de 2s e easing customizado */
+    transform-style: flat; /* Garante que a página não mantenha profundidade 3D */
+}
+
+/* Classe aplicada quando a nova página entra */
+.page-flip-in {
+    animation: flipIn 1s forwards; /* Executa animação de entrada com fade-in */
+}
+
+/* Efeito de sombra dinâmica ao virar página */
+.student-workspace::before {
+    content: ""; /* Cria pseudo-elemento para sombra */
+    position: absolute;
+    inset: 0; /* Ocupa toda a área do elemento */
+    background: linear-gradient(to right, 
+        rgba(0,0,0,0.4) 0%,   /* Mais escuro na borda esquerda */
+        rgba(0,0,0,0.25) 15%,
+        rgba(0,0,0,0.1) 25%,
+        transparent 35%       /* Transição suave até ficar transparente */
+    );
+    border-radius: 12px; /* Segue borda arredondada do card */
+    opacity: 0; /* Inicialmente invisível */
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição suave */
+    pointer-events: none; /* Não interfere nos cliques */
+    z-index: 2; /* Fica acima do conteúdo, mas abaixo da UI */
+}
+
+/* Ativa sombra enquanto a página está virando */
+.student-workspace.page-flip-out::before {
+    opacity: 1;
+}
+
+/* ================================
+   Keyframes da animação flipOut
+   ================================ */
+@keyframes flipOut {
+    0% {
+        opacity: 1;
+        transform: rotateY(0deg) skewY(0deg) scale(1);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        /* Estado inicial: página normal com leve sombra */
+    }
+    40% {
+        transform: rotateY(-100deg) skewY(-2deg) scale(0.99);
+        box-shadow: -20px 10px 40px rgba(0, 0, 0, 0.3);
+        /* Meio da virada: rotação forte, leve distorção, sombra mais intensa */
+    }
+    70% {
+        opacity: 0;
+        transform: rotateY(-120deg) skewY(3deg) scale(0.97);
+        box-shadow: -30px 10px 60px rgba(0, 0, 0, 0.35);
+        /* Quase no fim: página some e sombra fica mais projetada */
+    }
+}
+
+/* ================================
+   Keyframes da animação flipIn
+   ================================ */
+@keyframes flipIn {
+    0% { opacity: 0; }   /* Começa invisível */
+    100% { opacity: 1; } /* Vai aparecendo até ficar visível */
+}
+
+
